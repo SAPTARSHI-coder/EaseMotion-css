@@ -249,12 +249,12 @@ EaseMotion CSS can also be loaded using alternative CDN providers.
 />
 ```
 
-### unpkg
+### jsDelivr (npm package)
 
 ```html
 <link
   rel="stylesheet"
-  href="https://unpkg.com/easemotion-css/easemotion.min.css"
+  href="https://cdn.jsdelivr.net/npm/easemotion-css/easemotion.min.css"
 />
 ```
 
@@ -332,15 +332,15 @@ Or in CSS / PostCSS / Sass:
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/easemotion-css/easemotion/variables.css"
+  href="https://cdn.jsdelivr.net/gh/SAPTARSHI-coder/EaseMotion-css@main/easemotion/variables.css"
 />
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/easemotion-css/easemotion/fade.css"
+  href="https://cdn.jsdelivr.net/gh/SAPTARSHI-coder/EaseMotion-css@main/easemotion/fade.css"
 />
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/easemotion-css/easemotion/slide.css"
+  href="https://cdn.jsdelivr.net/gh/SAPTARSHI-coder/EaseMotion-css@main/easemotion/slide.css"
 />
 <!-- Add only the animation categories you need -->
 ```
@@ -350,7 +350,7 @@ Or in CSS / PostCSS / Sass:
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/easemotion-css/easemotion/all.css"
+  href="https://cdn.jsdelivr.net/gh/SAPTARSHI-coder/EaseMotion-css@main/easemotion/all.css"
 />
 ```
 
