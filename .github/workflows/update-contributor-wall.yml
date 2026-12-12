@@ -1,111 +1,67 @@
 name: Update Contributor Wall
 
+# The wall in README.md is hand-curated (919 contributors as of Nov 2026).
+# This workflow never rebuilds, reorders or recounts it: it only ADDS people whose PRs were
+# merged and who aren't on the wall yet (scripts/append-new-contributors.py).
+# If nobody is new, nothing is committed.
+
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - README.md          # its own commits (and README-only edits) don't re-trigger it
   schedule:
-    # - cron: "0 2 * * *" (Disabled to keep hardcoded 919 horizontal wall)
+    - cron: "30 2 * * *"   # daily safety net, 02:30 UTC
   workflow_dispatch:
+    inputs:
+      pages:
+        description: "Pages of 100 recently closed PRs to scan (a number, or 'all' for a full scan)"
+        required: false
+        default: "3"
 
 concurrency:
   group: contributor-wall
-  cancel-in-progress: false   # queue runs, never cancel — ensures every merge counts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: read
 
 jobs:
-  update-wall:
+  append-new-contributors:
+    if: github.repository == 'SAPTARSHI-coder/EaseMotion-css'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
     steps:
-      - name: Checkout
+      - name: Checkout (README and scripts only)
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
           ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            README.md
+            scripts
+          sparse-checkout-cone-mode: false
 
-      - name: Fetch ALL merged PR authors via GraphQL
+      - name: Add new contributors (if any)
         env:
-          GH_TOKEN: ${{ secrets.BOT_PAT || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAGES: ${{ github.event.inputs.pages || '3' }}
+        run: python3 scripts/append-new-contributors.py --pages "$PAGES"
+
+      - name: Commit if the wall changed
         run: |
-          node -e "
-          const https = require('https');
-          const TOKEN = process.env.GH_TOKEN;
-          const OWNER = '${{ github.repository_owner }}';
-          const NAME = '${{ github.event.repository.name }}';
-
-          function graphql(query, variables) {
-            return new Promise((res, rej) => {
-              const body = JSON.stringify({ query, variables });
-              const req = https.request({
-                hostname: 'api.github.com',
-                path: '/graphql',
-                method: 'POST',
-                headers: {
-                  'User-Agent': 'contributor-wall-bot',
-                  'Authorization': 'bearer ' + TOKEN,
-                  'Content-Type': 'application/json',
-                  'Content-Length': Buffer.byteLength(body)
-                }
-              }, r => {
-                let d = '';
-                r.on('data', c => d += c);
-                r.on('end', () => { try { res(JSON.parse(d)); } catch(e) { res({}); } });
-              });
-              req.on('error', rej);
-              req.write(body);
-              req.end();
-            });
-          }
-
-          const QUERY = \`
-          query(\\\$owner: String!, \\\$name: String!, \\\$after: String) {
-            repository(owner: \\\$owner, name: \\\$name) {
-              pullRequests(states: MERGED, first: 100, after: \\\$after) {
-                pageInfo { hasNextPage endCursor }
-                nodes { author { login } }
-              }
-            }
-          }
-          \`;
-
-          async function main() {
-            const counts = {};
-            let cursor = null;
-            let page = 0;
-            let hasNext = true;
-            while (hasNext) {
-              const data = await graphql(QUERY, { owner: OWNER, name: NAME, after: cursor });
-              const prs = data && data.data && data.data.repository && data.data.repository.pullRequests;
-              if (!prs) { console.error('GraphQL error:', JSON.stringify(data)); break; }
-              for (const pr of prs.nodes) {
-                const login = pr.author && pr.author.login;
-                if (login && login !== OWNER && !login.toLowerCase().includes('bot')) {
-                  counts[login] = (counts[login] || 0) + 1;
-                }
-              }
-              hasNext = prs.pageInfo.hasNextPage;
-              cursor = prs.pageInfo.endCursor;
-              page++;
-              if (page % 10 === 0) process.stdout.write('Page ' + page + ' | unique: ' + Object.keys(counts).length + '\n');
-              await new Promise(r => setTimeout(r, 80));
-            }
-            const contributors = Object.entries(counts)
-              .map(([login, n]) => ({ login, type: 'User', contributions: n }))
-              .sort((a, b) => b.contributions - a.contributions);
-            console.log('Total unique contributors from all merged PRs:', contributors.length);
-            require('fs').writeFileSync('/tmp/contributors.json', JSON.stringify(contributors));
-          }
-          main().catch(e => { console.error(e); process.exit(1); });
-          "
-
-      - name: Pull latest before building
-        run: git pull --rebase origin main
-
-      - name: Build contributor wall
-        run: python3 scripts/build-contributor-wall.py
-
-      - name: Commit if changed
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update contributor wall [skip ci]"
-          file_pattern: README.md
-          push_options: --force-with-lease
+          if git diff --quiet -- README.md; then
+            echo "No new contributors. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: add new contributors to the wall [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push rejected (attempt $attempt); rebasing on the latest main…"
+            git pull --rebase origin main
+          done
+          exit 1

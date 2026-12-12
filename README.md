@@ -1244,7 +1244,7 @@ The project encourages creative variations and parallel implementations rather t
 
 ## Contributors
 
-Everyone who has submitted a PR, opened an issue, or contributed an idea. This wall **regenerates automatically** on every push to main.
+Everyone who has submitted a PR, opened an issue, or contributed an idea. New contributors are **added automatically** when their pull requests are merged; the existing wall stays as it is.
 
 <!-- CONTRIBUTOR-WALL-START -->
 <div align="center">
