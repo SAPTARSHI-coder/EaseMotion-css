@@ -26,6 +26,7 @@ EaseMotion CSS lets you build polished interfaces with readable class names such
 [![Open PRs](https://flat.badgen.net/github/open-prs/SAPTARSHI-coder/EaseMotion-css?color=a78bfa&label=open%20PRs)](https://github.com/SAPTARSHI-coder/EaseMotion-css/pulls)
 [![Open Issues](https://flat.badgen.net/github/open-issues/SAPTARSHI-coder/EaseMotion-css?color=ef4444&label=issues)](https://github.com/SAPTARSHI-coder/EaseMotion-css/issues)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6c63ff?style=flat-square)](./LICENSE)
+[![ECWoC 2027](https://img.shields.io/badge/ECWoC-2027%20%28woc--2027%29-0D9488?style=flat-square)](https://github.com/SAPTARSHI-coder/EaseMotion-css/issues?q=is%3Aopen+label%3Awoc-2027)
 [![GSSoC](https://img.shields.io/badge/GSSoC-2026-orange?style=flat-square)](https://gssoc.girlscript.tech/)
 [![Maintainer](https://img.shields.io/badge/Maintainer-Saptarshi%20Sadhu%20%28GSSoC%20'26%20%231%29-a78bfa?style=flat-square)](https://github.com/SAPTARSHI-coder)
 
@@ -34,12 +35,12 @@ EaseMotion CSS lets you build polished interfaces with readable class names such
 <br/>
 
 > [!IMPORTANT]
-> **📢 Maintainer Announcement & Contribution Guidelines (August 2026)**
+> **❄️ Elite Coders Winter of Code 2027 (`ECWoC 2027`) — Open for Contributors!**
 >
-> 1. **🔓 All Contributor Accounts Unbanned:** All contributor soft-bans have been removed! Everyone is welcome to contribute.
-> 2. **⏱️ Daily Contribution Rate Limit:** Maximum **100 PRs per day** per contributor to maintain stability and review quality.
-> 3. **✨ 500 New Approved GSSoC Issues Available:** 500 brand new approved issues (#59099 to #59610) are open for contribution!
-> 4. **📁 Submission Directory:** All PRs MUST be submitted under `submissions/examples/your-feature-name/` containing `demo.html`, `style.css`, and `README.md`.
+> 1. **🏷️ Starter Issues (`woc-2027`):** Browse curated beginner-friendly issues tagged [`woc-2027`](https://github.com/SAPTARSHI-coder/EaseMotion-css/issues?q=is%3Aopen+label%3Awoc-2027) (CSS animations, SCSS mixins, docs, Vitest tests, WCAG accessibility).
+> 2. **⚡ Fast Local Setup:** Read [CONTRIBUTING.md](./CONTRIBUTING.md) for `--depth 1` shallow-clone setup, local verification (`npm test`, `npm run lint:css`), and submission tracks.
+> 3. **🗓️ Mentor PR Review Slots:** Check [Discussion #89498](https://github.com/SAPTARSHI-coder/EaseMotion-css/discussions/89498) for scheduled IST review windows and mentor coordination.
+> 4. **📁 Submission Directory:** Place contributions strictly inside `submissions/examples/`, `submissions/react/`, `submissions/scss/`, or `submissions/docs/`.
 
 <br/>
 
@@ -645,7 +646,7 @@ npx sass scss/_index.scss dist/easemotion.scss.css
 npm run build:scss
 ```
 
-> **Contributing SCSS issues:** We have 100+ open GSSoC-26 issues for expanding the SCSS layer — from new mixins to modular per-animation partials. Browse [`label:scss`](https://github.com/SAPTARSHI-coder/EaseMotion-css/issues?q=is:open+label:scss) to find one.
+> **Contributing SCSS issues:** Browse open ECWoC 2027 (`woc-2027`) SCSS mixin and partial tasks under [`label:scss`](https://github.com/SAPTARSHI-coder/EaseMotion-css/issues?q=is:open+label:scss) or [`label:woc-2027`](https://github.com/SAPTARSHI-coder/EaseMotion-css/issues?q=is:open+label:woc-2027).
 
 ---
 

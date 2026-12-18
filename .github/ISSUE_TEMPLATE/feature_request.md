@@ -2,7 +2,7 @@
 name: "✨ Feature Request"
 about: Propose a new utility, animation, or component for EaseMotion CSS
 title: "[FEATURE] Your feature name here"
-labels: 'GSSoC-26, good first issue, help wanted, level:beginner'
+labels: 'woc-2027, good first issue, help wanted'
 assignees: 'SAPTARSHI-coder'
 
 ---
