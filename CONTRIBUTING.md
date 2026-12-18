@@ -1,12 +1,15 @@
 # Contributing to EaseMotion CSS
 
 > [!IMPORTANT]
-> **📢 Maintainer Announcement & Contribution Guidelines (August 2026)**
+> **❄️ Elite Coders Winter of Code 2027 (`ECWoC 2027`) — Maintainer Checklist & Quick Start**
 >
-> 1. **🔓 Account Access Restored:** All soft-bans have been removed. All contributors can now submit PRs normally.
-> 2. **⏱️ Daily Contribution Rate Limit:** Maximum **100 PRs per day** per contributor.
-> 3. **📁 Submission Placement:** All pull requests MUST be placed under `submissions/examples/your-feature-name/` containing `demo.html`, `style.css`, and `README.md`.
-> 4. **✨ Approved GSSoC Issues:** 500 new approved GSSoC issues (#59099 to #59610) are open for contribution!
+> 1. **🏷️ Starter Issues (`woc-2027`):** Browse curated, unassigned starter issues tagged [`woc-2027`](https://github.com/SAPTARSHI-coder/EaseMotion-css/issues?q=is%3Aopen+label%3Awoc-2027) (HTML/CSS animations, SCSS mixins, docs, Vitest tests, and WCAG accessibility audits).
+> 2. **⚡ Local Setup:** Follow the step-by-step [Local Development Setup](#-local-development-setup-step-by-step) below — use `--depth 1` when cloning for a fast download.
+> 3. **📁 Submission Placement:** Place submissions strictly inside one of the 4 allowed tracks under `submissions/` (`examples/`, `react/`, `scss/`, or `docs/`).
+> 4. **🗓️ Mentor PR Review Slots:** See [PR Review Slots & Mentor Coordination](#-pr-review-slots--mentor-coordination-ecwoc-2027) and check in on [Discussion #89498](https://github.com/SAPTARSHI-coder/EaseMotion-css/discussions/89498).
+
+> [!NOTE]
+> **Archive — Earlier Maintainer Announcement (August 2026 / GSSoC '26):** Account access restored, all soft-bans removed, and legacy GSSoC issues (#59099–#59610) remain available alongside the new `woc-2027` starter queue.
 
 Thank you for your interest in improving EaseMotion CSS.
 
@@ -17,6 +20,60 @@ Thank you for your interest in improving EaseMotion CSS.
 Before writing any code, read this document in full. The contribution model is intentionally different from most open-source projects.
 
 EaseMotion CSS is designed and curated by **Saptarshi Sadhu**. All contributions are reviewed, standardized, and approved by the maintainer before becoming part of the framework.
+
+---
+
+## ⚡ Local Development Setup (Step-by-Step)
+
+### Prerequisites
+- **Node.js `>= 18`** (v20 LTS recommended) and **npm**
+- **Git `>= 2.30`**
+- Any modern browser (**Chrome, Firefox, Edge, or Safari**)
+
+### 1. Fork & Shallow-Clone the Repository
+Because EaseMotion CSS has over 100,000 commits in its full history, use `--depth 1` for a fast local clone:
+
+```bash
+# Fork the repository on GitHub first, then clone your fork:
+git clone --depth 1 https://github.com/<your-username>/EaseMotion-css.git
+cd EaseMotion-css
+
+# Add the main repository as upstream so you can stay synced:
+git remote add upstream https://github.com/SAPTARSHI-coder/EaseMotion-css.git
+
+# Create a dedicated branch for your issue:
+git checkout -b feat/your-feature-name
+```
+
+### 2. Install Development Dependencies
+EaseMotion CSS itself has **zero runtime dependencies**, while local verification tools (Vitest, Stylelint, Prettier, Sass) are installed as devDependencies:
+
+```bash
+npm install
+```
+
+### 3. Verify Your Environment Locally
+Run the core verification scripts before writing code so you have a clean baseline:
+
+```bash
+npm test                 # Run Vitest test suite (tests/engine.test.js, modal, reveal, tabs, smoke)
+npm run lint:css         # Run Stylelint across CSS stylesheets
+npm run lint:duplicates  # Check for duplicate CSS selectors / keyframes
+npm run build            # Rebuild easemotion.min.css from easemotion.css
+npm run validate:bundle  # Confirm easemotion.min.css is in sync with source
+```
+
+### 4. Build & Preview Your Submission
+- **Standard HTML/CSS (`submissions/examples/your-feature-<initials>/`)** or **Docs (`submissions/docs/your-feature-<initials>/`)**: open `demo.html` directly in your browser (must work with zero server or external CDN).
+- **SCSS (`submissions/scss/your-mixin-<initials>/`)**: verify Sass compiles cleanly via `npm run build:scss`.
+- **React (`submissions/react/your-component-<initials>/`)**: use EaseMotion CSS utility classes (`ease-fade-in`, `ease-hover-lift`, etc.) and include a complete props table and usage snippet in `README.md`.
+- **Testing / Accessibility issues**: run `npm test` (or `npm run test:watch`) and ensure all tests pass with zero warnings.
+
+### 5. Pre-PR Sanity Check
+Before pushing your branch:
+1. Run `git status` and verify only your target submission folder (or explicitly scoped test file) is modified — **never edit `core/` or `components/` directly**.
+2. Keep commits clean (squash micro-commits into one descriptive Conventional Commit, e.g., `feat(examples): add shimmer-gloss-ak animation`).
+3. Open a PR against `main`, reference your issue (`Closes #<issue-number>`), and complete every checkbox in the PR template.
 
 ---
 
@@ -93,7 +150,7 @@ EaseMotion CSS has four distinct contribution subdirectories depending on your c
 
 To maintain repository stability, review quality, and fair contribution distribution, EaseMotion CSS enforces a soft daily rate limit:
 
-- Contributors may submit up to **150 PRs per day**
+- Automated CI enforces a soft anti-spam cap (`pr-rate-limiter.yml`: 250 PRs/day); focus on quality over quantity
 - Focus on quality, originality, accessibility, and proper testing
 - Low-effort, repetitive, or mass-generated PRs may be closed without review
 
@@ -251,31 +308,67 @@ If an assigned issue has **no progress for 24 hours (1 day)**, the maintainer wi
 
 ---
 
+## 🗓️ PR Review Slots & Mentor Coordination (ECWoC 2027)
+
+During **Elite Coders Winter of Code 2027 (`Jan 16 – Mar 15, 2027`)**, pull requests are reviewed in dedicated windows coordinated between assigned **ECWoC Mentors** and Project Admin **Saptarshi Sadhu (`@SAPTARSHI-coder`)**.
+
+### Scheduled Review Windows (IST — UTC+5:30)
+
+| Slot | Days | Time (IST) | Review Focus | Reviewers |
+| :--- | :--- | :--- | :--- | :--- |
+| **Slot A — Weekday Triage & Reviews** | Mon – Fri | `8:00 PM – 10:00 PM IST` | `woc-2027` HTML/CSS demos (`submissions/examples/`), docs (`submissions/docs/`), WCAG accessibility audits, checklist & CI checks | Assigned Mentors + `@SAPTARSHI-coder` |
+| **Slot B — Sunday Deep Review & Integration** | Sunday | `11:00 AM – 2:00 PM IST` | React/SCSS submissions, Vitest specs, Motion Engine PRs, `ease-*` standardization & final merges | `@SAPTARSHI-coder` + Assigned Mentors |
+| **Async Blocker Triage** | Rolling | `24–48h` target SLA | CI validator help, stuck issue claims, or escalations | Mentors + `@SAPTARSHI-coder` |
+
+### Mentor & Admin Coordination Workflow
+1. **Mentor Slot Sign-Up:** Assigned ECWoC Mentors claim their recurring weekly slot and track specialty in **[Discussion #89498 — ECWoC 2027 Mentor Coordination & PR Review Slots](https://github.com/SAPTARSHI-coder/EaseMotion-css/discussions/89498)** and coordinate live in the official [EaseMotion CSS Discord](https://discord.gg/hWSdGrccBU).
+2. **First-Pass Mentor Review:** Mentors verify:
+   - The PR links a valid assigned issue (e.g., [`woc-2027`](https://github.com/SAPTARSHI-coder/EaseMotion-css/issues?q=is%3Aopen+label%3Awoc-2027)) and passes all automated CI checks (`PR Submission Validator`, `React & SCSS Submission Validator`, `CI`).
+   - All files stay inside the allowed `submissions/` track with no unauthorized edits to `core/` or `components/`.
+   - Code quality, `prefers-reduced-motion` support, keyboard accessibility, and clean commit history are met.
+   - Mentors either request concrete changes or leave `LGTM — Ready for Maintainer Merge`.
+3. **Final Maintainer Merge:** `@SAPTARSHI-coder` reviews mentor-verified PRs during Slot A/Slot B and merges approved changes.
+4. **Contributor Etiquette:** Wait at least **48 hours** before following up on a review. Mentioning the slot schedule or linking your PR in Discord `#showcase` / `#pr-reviews` is welcome once CI is green.
+
+### Active Maintainer & Mentor Roster
+
+| Role | GitHub Handle | Tracks / Focus | Primary Slot (IST) |
+| :--- | :--- | :--- | :--- |
+| **Project Admin & Lead Maintainer** | `@SAPTARSHI-coder` | Final approvals, `ease-*` integration, Motion Engine, merges | Mon–Fri `8–10 PM`, Sun `11 AM–2 PM` |
+| **ECWoC 2027 Mentors** | *Claim slot in [Discussion #89498](https://github.com/SAPTARSHI-coder/EaseMotion-css/discussions/89498)* | HTML/CSS Animations, SCSS, React, Docs/A11y, Vitest | Slot A / Slot B |
+
+---
+
 ## Local Build & Verification
 
-If you are a maintainer or are contributing core framework modifications/documentation showcases, you must ensure that the minified build file (\`easemotion.min.css\`) is kept in sync with the source styles.
+If you are a maintainer or are contributing core framework modifications/documentation showcases, you must ensure that the minified build file (`easemotion.min.css`) is kept in sync with the source styles.
 
 We provide several local scripts to build and verify your changes:
 
-*   **Build the CSS bundle:**
-    \`\`\`bash
-    npm run build
-    \`\`\`
-    This bundles all imports in \`easemotion.css\` into a single minified \`easemotion.min.css\` file.
-*   **Watch and build automatically:**
-    \`\`\`bash
-    npm run build:watch
-    \`\`\`
-    This watches core framework files and directories for modifications and automatically rebuilds the minified CSS on every change.
-*   **Lint CSS files:**
-    \`\`\`bash
-    npm run lint:css
-    \`\`\`
-    This runs Stylelint on the stylesheet directory to verify compliance with naming and styling rules.
+- **Build the CSS bundle:**
+  ```bash
+  npm run build
+  ```
+  This bundles all imports in `easemotion.css` into a single minified `easemotion.min.css` file.
+- **Watch and build automatically:**
+  ```bash
+  npm run build:watch
+  ```
+  This watches core framework files and directories for modifications and automatically rebuilds the minified CSS on every change.
+- **Lint CSS files:**
+  ```bash
+  npm run lint:css
+  ```
+  This runs Stylelint on the stylesheet directory to verify compliance with naming and styling rules.
+- **Full release verification:**
+  ```bash
+  npm run release:check
+  ```
+  Runs manifest validation, bundle verification, minification, Stylelint, duplicate checks, Vitest tests, and `npm pack` checks.
 
 ### CI Verification Check
 
-Our continuous integration pipeline validates that the committed \`easemotion.min.css\` file matches the generated bundle exactly. If you modify any core files, remember to run \`npm run build\` and commit the updated \`easemotion.min.css\` file in your pull request, otherwise the CI build will fail.
+Our continuous integration pipeline validates that the committed `easemotion.min.css` file matches the generated bundle exactly. If you modify any core files, remember to run `npm run build` and commit the updated `easemotion.min.css` file in your pull request, otherwise the CI build will fail.
 
 ---
 
@@ -316,6 +409,7 @@ The maintainer uses the following labels to communicate submission status:
 | `curated`             | Submission accepted into the framework             |
 | `maintainer-approved` | Reviewed and approved, pending integration         |
 | `featured`            | Exceptional submission — will be showcased in docs |
+| `woc-2027`            | Elite Coders Winter of Code 2027 starter & contributor issue |
 | `good first issue`    | Great starting point for new contributors          |
 | `animation`           | Hover effects, entrance animations, keyframes      |
 | `component`           | New UI components                                  |
